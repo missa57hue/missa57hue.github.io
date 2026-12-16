@@ -4,7 +4,7 @@
 
   // Adresse du relais qui envoie les messages du formulaire sur Discord.
   // Vide = formulaire pas encore branché.
-  const CONTACT_ENDPOINT = '';
+  const CONTACT_ENDPOINT = 'https://contact-missa.whitewhistle.workers.dev';
 
   const TIER_ICON = (id, size = 'largeicon') =>
     `https://media.valorant-api.com/competitivetiers/03621f52-342b-cf4e-4f86-9350a49c6d04/${id}/${size}.png`;
