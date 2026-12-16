@@ -298,7 +298,6 @@
       rankHist = list;
       $('curve').hidden = false;
       renderCurve();
-      renderMaps();
     })
     .catch(() => {});
 
@@ -340,43 +339,6 @@
   rerender.push(() => { if (document.body.classList.contains('is-live')) $('stream-btn').textContent = t().watchLive; });
   checkLive();
   setInterval(checkLive, 120000);
-
-  /* ---------- map pool (calculé depuis data/history.json) ---------- */
-  let mapImgs = {};
-  function renderMaps() {
-    if (!rankHist) return;
-    const by = {};
-    rankHist.forEach(p => {
-      if (!p.map) return;
-      const m = (by[p.map] ||= { name: p.map, w: 0, l: 0, d: 0, rr: 0 });
-      if (p.change > 0) m.w++; else if (p.change < 0) m.l++; else m.d++;
-      m.rr += p.change || 0;
-    });
-    const list = Object.values(by).map(m => ({ ...m, n: m.w + m.l + m.d, wr: Math.round((m.w / (m.w + m.l + m.d)) * 100) }))
-      .sort((a, b) => b.wr - a.wr || b.n - a.n);
-    if (!list.length) return;
-    const fr = lang === 'fr';
-    $('maps-sum').textContent = fr ? `sur mes ${rankHist.length} dernières rankeds` : `from my last ${rankHist.length} ranked games`;
-    $('map-grid').innerHTML = list.map(m => {
-      const rec = fr ? `${m.w} V, ${m.l} D${m.d ? `, ${m.d} N` : ''}` : `${m.w} W, ${m.l} L${m.d ? `, ${m.d} D` : ''}`;
-      const img = mapImgs[m.name.toLowerCase()];
-      return `<li class="map-card">
-        ${img ? `<img src="${esc(img)}" alt="" loading="lazy">` : ''}
-        <span class="map-name">${esc(m.name)}</span>
-        <span class="map-wr ${m.wr >= 50 ? 'up' : 'down'}">${m.wr} %</span>
-        <span class="map-rec">${rec}, <b class="${m.rr >= 0 ? 'pos' : 'neg'}">${m.rr > 0 ? '+' : ''}${m.rr} RR</b></span>
-      </li>`;
-    }).join('');
-    $('maps').hidden = false;
-  }
-  rerender.push(renderMaps);
-  fetch('https://valorant-api.com/v1/maps')
-    .then(r => r.json())
-    .then(j => {
-      (j.data || []).forEach(m => { if (m.listViewIcon) mapImgs[m.displayName.toLowerCase()] = m.listViewIcon; });
-      renderMaps();
-    })
-    .catch(() => {});
 
   /* ---------- kit partenaires (panneau caché, ouvert au clic ou via #partenaires) ---------- */
   const kit = $('kit');

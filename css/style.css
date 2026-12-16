@@ -238,26 +238,6 @@ button { font: inherit; color: inherit; }
 .c-up { fill: var(--win); } .c-down { fill: var(--loss); } .c-eq { fill: var(--draw); }
 .c-txt { fill: var(--dim); font-family: var(--f-sys); font-size: 12px; }
 
-/* map pool */
-.maps { margin-top: calc(var(--gap) * 1.2); }
-.maps[hidden] { display: none; }
-.map-grid { list-style: none; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 14px; }
-.map-card {
-  position: relative; isolation: isolate; overflow: hidden; min-width: 0;
-  display: grid; align-content: end; gap: 4px;
-  min-height: 128px; padding: 16px 18px; border: 1px solid var(--line-strong); border-radius: var(--r-1); background: var(--ink-2);
-  transition: border-color .18s var(--ease), transform .18s var(--ease);
-}
-.map-card:hover { border-color: var(--paper); transform: translateY(-2px); }
-.map-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; filter: saturate(1.1) brightness(.75); }
-.map-card::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, var(--k92), var(--k60) 70%, transparent); }
-.map-name { font-family: var(--f-display); font-stretch: 112%; font-weight: 900; text-transform: uppercase; font-size: 20px; line-height: 1.05; min-width: 0; overflow-wrap: break-word; }
-.map-wr { position: absolute; top: 12px; right: 12px; font-family: var(--f-sys); font-size: 15px; padding: 4px 10px; border-radius: var(--r-pill); color: var(--ink); }
-.map-wr.up { background: var(--win); box-shadow: 0 0 14px var(--win-glow); }
-.map-wr.down { background: var(--loss); box-shadow: 0 0 14px var(--loss-glow); }
-.map-rec { font-size: 14px; color: var(--paper-soft); }
-.map-rec .pos { color: var(--win); } .map-rec .neg { color: var(--loss); }
-
 /* kit partenaires */
 .kit {
   width: min(100% - 32px, 640px); max-height: calc(100svh - 32px); padding: 0; overflow: auto;
