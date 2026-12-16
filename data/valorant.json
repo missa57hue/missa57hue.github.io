@@ -1,17 +1,136 @@
 {
-  "updated_at": "2026-12-16T09:00:00Z",
-  "source": "tracker.gg, saisi à la main en attendant la première mise à jour automatique",
-  "player": { "name": "WhiteWhistle", "tag": "OZEN" },
+  "updated_at": "2026-12-16T15:24:51.537Z",
+  "player": {
+    "name": "WhiteWhistle",
+    "tag": "OZEN"
+  },
   "rank": {
-    "current": { "tier": 21, "name": "Ascendant 1", "rr": 0, "last_change": 0 },
-    "peak": { "tier": 26, "name": "Immortal 3", "season": "E9 A3" }
+    "current": {
+      "tier": 21,
+      "name": "Ascendant 1",
+      "rr": 4,
+      "last_change": -22
+    },
+    "peak": {
+      "tier": 26,
+      "name": "Immortal 3",
+      "season": "E9 A3"
+    }
   },
   "ranked": [
-    { "map": "Lotus", "agent": "", "agent_id": "", "result": "L", "score": "6-13", "k": 9, "d": 18, "a": 4, "acs": 144, "date": "2026-12-15T17:00:00Z" },
-    { "map": "Abyss", "agent": "", "agent_id": "", "result": "L", "score": "6-13", "k": 3, "d": 18, "a": 5, "acs": 97, "date": "2026-12-15T16:20:00Z" },
-    { "map": "Bind", "agent": "", "agent_id": "", "result": "W", "score": "13-8", "k": 10, "d": 18, "a": 14, "acs": 152, "date": "2026-12-15T15:40:00Z" },
-    { "map": "Haven", "agent": "", "agent_id": "", "result": "W", "score": "13-9", "k": 16, "d": 17, "a": 7, "acs": 205, "date": "2026-12-15T00:30:00Z" },
-    { "map": "Lotus", "agent": "", "agent_id": "", "result": "L", "score": "3-13", "k": 9, "d": 15, "a": 8, "acs": 177, "date": "2026-12-14T23:50:00Z" }
+    {
+      "id": "455b8006-9d7f-4c90-86c1-bd5d94161789",
+      "map": "Lotus",
+      "mode": "Competitive",
+      "agent": "Clove",
+      "agent_id": "1dbf2edd-4729-0984-3115-daa5eed44993",
+      "result": "L",
+      "score": "6-13",
+      "k": 9,
+      "d": 18,
+      "a": 4,
+      "acs": 144,
+      "date": "2026-12-15T21:57:02.228Z"
+    },
+    {
+      "id": "f91668d6-c00e-43cf-b7cd-d091d7392ce7",
+      "map": "Abyss",
+      "mode": "Competitive",
+      "agent": "Vyse",
+      "agent_id": "efba5359-4016-a1e5-7626-b1ae76895940",
+      "result": "L",
+      "score": "6-13",
+      "k": 3,
+      "d": 18,
+      "a": 5,
+      "acs": 97,
+      "date": "2026-12-15T21:14:55.628Z"
+    },
+    {
+      "id": "21d0a1d5-cddc-45c3-bced-5bddb5eb532d",
+      "map": "Bind",
+      "mode": "Competitive",
+      "agent": "Clove",
+      "agent_id": "1dbf2edd-4729-0984-3115-daa5eed44993",
+      "result": "W",
+      "score": "13-8",
+      "k": 10,
+      "d": 18,
+      "a": 14,
+      "acs": 152,
+      "date": "2026-12-15T20:40:09.475Z"
+    },
+    {
+      "id": "7dca229e-16b5-4373-aee1-b88bdf90948c",
+      "map": "Haven",
+      "mode": "Competitive",
+      "agent": "Clove",
+      "agent_id": "1dbf2edd-4729-0984-3115-daa5eed44993",
+      "result": "W",
+      "score": "13-9",
+      "k": 16,
+      "d": 17,
+      "a": 7,
+      "acs": 205,
+      "date": "2026-12-15T02:18:58.215Z"
+    },
+    {
+      "id": "9e5f43f1-efb1-4a32-91d5-d8dc55ede36b",
+      "map": "Lotus",
+      "mode": "Competitive",
+      "agent": "Clove",
+      "agent_id": "1dbf2edd-4729-0984-3115-daa5eed44993",
+      "result": "L",
+      "score": "3-13",
+      "k": 9,
+      "d": 15,
+      "a": 8,
+      "acs": 177,
+      "date": "2026-12-15T01:50:49.661Z"
+    }
   ],
-  "customs": []
+  "customs": [
+    {
+      "id": "98a9eb8b-03b0-4610-be3c-c2e5fd16bb34",
+      "map": "Sunset",
+      "mode": "Custom Game",
+      "agent": "Omen",
+      "agent_id": "8e253930-4c05-31dd-1b6c-968525494517",
+      "result": "L",
+      "score": "1-13",
+      "k": 3,
+      "d": 14,
+      "a": 3,
+      "acs": 78,
+      "date": "2026-12-15T19:52:30.452Z"
+    },
+    {
+      "id": "5ef0d0d3-56a6-47d7-b706-648af57f8cd2",
+      "map": "Corrode",
+      "mode": "Custom Game",
+      "agent": "Viper",
+      "agent_id": "707eab51-4836-f488-046a-cda6bf494859",
+      "result": "L",
+      "score": "4-13",
+      "k": 9,
+      "d": 15,
+      "a": 4,
+      "acs": 162,
+      "date": "2026-12-15T19:05:05.829Z"
+    },
+    {
+      "id": "346d800f-b6e9-46fe-b8b8-933e2f2b53aa",
+      "map": "Sunset",
+      "mode": "Custom Game",
+      "agent": "Omen",
+      "agent_id": "8e253930-4c05-31dd-1b6c-968525494517",
+      "result": "L",
+      "score": "4-13",
+      "k": 6,
+      "d": 14,
+      "a": 4,
+      "acs": 112,
+      "date": "2026-12-15T18:12:59.65Z"
+    }
+  ]
 }
