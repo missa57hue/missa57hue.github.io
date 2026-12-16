@@ -8,7 +8,16 @@
 <meta property="og:title" content="WhiteWhistle · Joueuse Valorant">
 <meta property="og:description" content="Controller main, peak Immortel 3. En recherche d'équipe Game Changers.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://missa57hue.github.io/">
+<meta property="og:image" content="https://missa57hue.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="WhiteWhistle, joueuse Valorant Controller, avec son rang actuel">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@missaVLR">
 <meta name="theme-color" content="#050505">
+<link rel="alternate" hreflang="fr" href="https://missa57hue.github.io/">
+<link rel="alternate" hreflang="en" href="https://missa57hue.github.io/?lang=en">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Space+Grotesk:wght@400;500;700&family=Space+Mono&display=swap" rel="stylesheet">
@@ -16,21 +25,23 @@
 </head>
 <body>
 
-<a class="skip" href="#profil">Aller au contenu</a>
+<a class="skip" href="#profil" data-i18n="skip">Aller au contenu</a>
 
 <header class="nav">
   <div class="wrap nav-in">
-    <a class="brand" href="#top" aria-label="WhiteWhistle, retour en haut">WW<span class="brand-sep">/</span>OZEN</a>
+    <a class="brand" href="#top" aria-label="WhiteWhistle">WW<span class="brand-sep">/</span>OZEN</a>
+    <a class="live-pill" id="live-pill" href="https://www.twitch.tv/missouille57" target="_blank" rel="noopener" hidden><span class="live-long" data-i18n="live">En live sur Twitch</span><span class="live-short">Live</span></a>
     <nav aria-label="Sections">
       <ul class="nav-links">
-        <li><a href="#profil">Profil</a></li>
+        <li><a href="#profil" data-i18n="nav.profil">Profil</a></li>
         <li><a href="#stats">Stats</a></li>
-        <li><a href="#compet">Compétition</a></li>
+        <li><a href="#compet" data-i18n="nav.compet">Compétition</a></li>
         <li><a href="#clips">Clips</a></li>
         <li><a href="#setup">Setup</a></li>
       </ul>
     </nav>
-    <a class="btn btn-small" href="#contact">Me contacter</a>
+    <button type="button" class="lang" id="lang-btn" aria-label="Read in English" hidden>EN</button>
+    <a class="btn btn-small" href="#contact" data-i18n="contact.btn">Me contacter</a>
   </div>
 </header>
 
@@ -45,15 +56,15 @@
           <span class="d-solid">White</span>
           <span class="d-outline">Whistle</span>
         </h1>
-        <p class="lede">Controller, peak Immortel 3. Je cherche une équipe Game Changers.</p>
+        <p class="lede" data-i18n="lede">Controller, peak Immortel 3. Je cherche une équipe Game Changers.</p>
         <div class="actions">
-          <a class="btn" href="#contact">Me contacter</a>
-          <a class="btn btn-ghost" href="https://www.twitch.tv/missouille57" target="_blank" rel="noopener">Voir le stream</a>
+          <a class="btn" href="#contact" data-i18n="contact.btn">Me contacter</a>
+          <a class="btn btn-ghost" id="stream-btn" href="https://www.twitch.tv/missouille57" target="_blank" rel="noopener" data-i18n="stream">Voir le stream</a>
         </div>
-        <a class="rank-chip" href="#stats" id="hero-rank" aria-label="Rang actuel, voir les stats">
+        <a class="rank-chip" href="#stats" id="hero-rank">
           <img class="rank-chip-icon" id="hero-rank-icon" src="https://media.valorant-api.com/competitivetiers/03621f52-342b-cf4e-4f86-9350a49c6d04/21/smallicon.png" alt="" width="40" height="40">
           <span class="rank-chip-text">
-            <span class="rank-chip-label">Rang actuel</span>
+            <span class="rank-chip-label" data-i18n="rank.current">Rang actuel</span>
             <strong id="hero-rank-name">Ascendant 1</strong>
           </span>
         </a>
@@ -75,17 +86,17 @@
     <div class="wrap profil">
       <div class="profil-text">
         <h2 id="profil-title" class="h2">Missa, Controller.</h2>
-        <p>Moi c'est Missa, WhiteWhistle en jeu. Je joue Controller : Clove, Astra et Omen sont mes agents. Mon peak rank est Immortel 3, atteint à l'Épisode 9.</p>
-        <p>J'ai de l'expérience en Premier et j'ai disputé la Gamers Assembly 2026 avec Claw's Artemis. Calme et sérieuse, j'ai une bonne communication. Je cherche une équipe Game Changers, et je suis ouverte aux line-ups mixtes.</p>
+        <p data-i18n="bio1">Moi c'est Missa, WhiteWhistle en jeu. Je joue Controller : Clove, Astra et Omen sont mes agents. Mon peak rank est Immortel 3, atteint à l'Épisode 9.</p>
+        <p data-i18n="bio2">J'ai de l'expérience en Premier et j'ai disputé la Gamers Assembly 2026 avec Claw's Artemis. Calme et sérieuse, j'ai une bonne communication. Je cherche une équipe Game Changers, et je suis ouverte aux line-ups mixtes.</p>
       </div>
       <dl class="facts">
-        <div><dt>Rôle</dt><dd>Controller</dd></div>
+        <div><dt data-i18n="f.role">Rôle</dt><dd>Controller</dd></div>
         <div><dt>Agents</dt><dd>Clove, Astra, Omen</dd></div>
-        <div><dt>Peak</dt><dd>Immortel 3</dd></div>
-        <div><dt>Âge</dt><dd>27 ans</dd></div>
-        <div><dt>Région</dt><dd>France, serveurs EU</dd></div>
-        <div><dt>Langues</dt><dd>Français, com en anglais</dd></div>
-        <div><dt>Statut</dt><dd>En try-out, ouverte aux propositions</dd></div>
+        <div><dt>Peak</dt><dd data-i18n="f.peak">Immortel 3</dd></div>
+        <div><dt data-i18n="f.age">Âge</dt><dd data-i18n="f.agev">27 ans</dd></div>
+        <div><dt data-i18n="f.region">Région</dt><dd data-i18n="f.regionv">France, serveurs EU</dd></div>
+        <div><dt data-i18n="f.lang">Langues</dt><dd data-i18n="f.langv">Français, com en anglais</dd></div>
+        <div><dt data-i18n="f.status">Statut</dt><dd data-i18n="f.statusv">En try-out, ouverte aux propositions</dd></div>
       </dl>
     </div>
   </section>
@@ -94,16 +105,16 @@
   <section class="section section-line" id="stats" aria-labelledby="stats-title">
     <div class="wrap">
       <div class="sec-head">
-        <h2 id="stats-title" class="h2">En direct</h2>
-        <p class="sys" id="updated">mise à jour automatique</p>
+        <h2 id="stats-title" class="h2" data-i18n="stats.title">En direct</h2>
+        <p class="sys" id="updated" data-i18n="stats.auto">mise à jour automatique</p>
       </div>
 
       <div class="stats-grid">
-        <article class="rank-card" aria-label="Rang">
+        <article class="rank-card">
           <div class="rank-row">
             <img id="rank-icon" class="rank-icon" src="https://media.valorant-api.com/competitivetiers/03621f52-342b-cf4e-4f86-9350a49c6d04/21/largeicon.png" alt="" width="112" height="112">
             <div>
-              <p class="label">Rang actuel</p>
+              <p class="label" data-i18n="rank.current">Rang actuel</p>
               <p class="rank-name" id="rank-name">Ascendant 1</p>
               <p class="rank-rr"><span id="rank-rr">0</span> RR <span class="delta" id="rank-delta"></span></p>
             </div>
@@ -113,28 +124,36 @@
             <img id="peak-icon" src="https://media.valorant-api.com/competitivetiers/03621f52-342b-cf4e-4f86-9350a49c6d04/26/smallicon.png" alt="" width="36" height="36">
             <p><span class="label">Peak</span> <strong id="peak-name">Immortel 3</strong> <span class="dim" id="peak-season">E9 A3</span></p>
           </div>
-          <a class="link" href="https://tracker.gg/valorant/profile/riot/WhiteWhistle%23OZEN/overview" target="_blank" rel="noopener">Profil complet sur tracker.gg</a>
+          <a class="link" href="https://tracker.gg/valorant/profile/riot/WhiteWhistle%23OZEN/overview" target="_blank" rel="noopener" data-i18n="tracker">Profil complet sur tracker.gg</a>
         </article>
 
         <div class="matches">
-          <h3 class="h3">Dernières rankeds</h3>
+          <h3 class="h3" data-i18n="ranked">Dernières rankeds</h3>
           <ol class="match-list" id="ranked-list">
             <li class="match-empty">Chargement des matchs…</li>
           </ol>
-          <h3 class="h3">Dernières customs</h3>
+          <h3 class="h3" data-i18n="customs">Dernières customs</h3>
           <ol class="match-list" id="custom-list">
             <li class="match-empty">Chargement des customs…</li>
           </ol>
         </div>
       </div>
+
+      <figure class="curve" id="curve" hidden>
+        <figcaption class="curve-head">
+          <h3 class="h3" data-i18n="curve.title">Évolution du rang</h3>
+          <p class="sys" id="curve-sum"></p>
+        </figcaption>
+        <div class="curve-box" id="curve-box"></div>
+      </figure>
     </div>
   </section>
 
   <!-- TIER LIST -->
   <section class="section section-line" id="tierlist" aria-labelledby="tier-title">
     <div class="wrap">
-      <h2 id="tier-title" class="h2">Ma tier list</h2>
-      <p class="dim tier-sub">Mon classement des agents, du S au D. Les Controllers en haut, sans surprise.</p>
+      <h2 id="tier-title" class="h2" data-i18n="tier.title">Ma tier list</h2>
+      <p class="dim tier-sub" data-i18n="tier.sub">Mon classement des agents, du S au D. Les Controllers en haut, sans surprise.</p>
       <div class="tier">
           <div class="tier-row">
             <p class="tier-label tier-s">S</p>
@@ -198,7 +217,7 @@
   <!-- COMPETITION -->
   <section class="section section-line" id="compet" aria-labelledby="compet-title">
     <div class="wrap">
-      <h2 id="compet-title" class="h2">Compétition</h2>
+      <h2 id="compet-title" class="h2" data-i18n="nav.compet">Compétition</h2>
       <div class="compet-grid">
         <figure class="lan">
           <img src="img/lan.jpg" alt="Missa en LAN, casque sur la tête, avec une coéquipière" width="2000" height="1125" loading="lazy">
@@ -222,7 +241,7 @@
     <div class="wrap">
       <div class="sec-head">
         <h2 id="clips-title" class="h2">Clips</h2>
-        <a class="link" href="https://www.tiktok.com/@26h05_" target="_blank" rel="noopener">Tous mes TikToks</a>
+        <a class="link" href="https://www.tiktok.com/@26h05_" target="_blank" rel="noopener" data-i18n="clips.all">Tous mes TikToks</a>
       </div>
       <ul class="clips" id="clips-list">
         <li><a class="clip" data-id="7447511566473268502" href="https://www.tiktok.com/@26h05_/video/7447511566473268502" target="_blank" rel="noopener"><img class="clip-img" src="img/clips/7447511566473268502.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="clip-play" aria-hidden="true"></span><span class="clip-cap">Le 1v5 avec une duo qui hype</span></a></li>
@@ -243,28 +262,28 @@
       <div>
         <h2 id="setup-title" class="h2">Setup</h2>
         <ul class="gear">
-          <li><a href="https://www.razer.com/gaming-mice/razer-viper-v3-pro" target="_blank" rel="noopener"><span class="gear-k">Souris</span><span class="gear-v">Razer Viper V3 Pro</span></a></li>
-          <li><a href="https://wooting.io/wooting-80he" target="_blank" rel="noopener"><span class="gear-k">Clavier</span><span class="gear-v">Wooting 80HE</span></a></li>
-          <li><a href="https://www.logitechg.com/fr-fr/products/gaming-audio/g733-rgb-wireless-headset-lightspeed.981-000864.html" target="_blank" rel="noopener"><span class="gear-k">Casque</span><span class="gear-v">Logitech G733</span></a></li>
-          <li><a href="https://www.samsung.com/fr/monitors/gaming/odyssey-g4-g40b-27-inch-240hz-ips-fhd-ls27bg400euxen/" target="_blank" rel="noopener"><span class="gear-k">Écran</span><span class="gear-v">Samsung Odyssey G4, 240 Hz</span></a></li>
-          <li><span class="gear-row"><span class="gear-k">PC</span><span class="gear-v">Ryzen 7 5700, RTX 4060, 32 Go</span></span></li>
+          <li><a href="https://www.razer.com/gaming-mice/razer-viper-v3-pro" target="_blank" rel="noopener"><span class="gear-k" data-i18n="g.mouse">Souris</span><span class="gear-v">Razer Viper V3 Pro</span></a></li>
+          <li><a href="https://wooting.io/wooting-80he" target="_blank" rel="noopener"><span class="gear-k" data-i18n="g.kb">Clavier</span><span class="gear-v">Wooting 80HE</span></a></li>
+          <li><a href="https://www.logitechg.com/fr-fr/products/gaming-audio/g733-rgb-wireless-headset-lightspeed.981-000864.html" target="_blank" rel="noopener"><span class="gear-k" data-i18n="g.head">Casque</span><span class="gear-v">Logitech G733</span></a></li>
+          <li><a href="https://www.samsung.com/fr/monitors/gaming/odyssey-g4-g40b-27-inch-240hz-ips-fhd-ls27bg400euxen/" target="_blank" rel="noopener"><span class="gear-k" data-i18n="g.screen">Écran</span><span class="gear-v">Samsung Odyssey G4, 240 Hz</span></a></li>
+          <li><span class="gear-row"><span class="gear-k">PC</span><span class="gear-v" data-i18n="g.pcv">Ryzen 7 5700, RTX 4060, 32 Go</span></span></li>
         </ul>
       </div>
       <div class="settings">
         <dl class="kv">
           <div><dt>DPI</dt><dd>1600</dd></div>
-          <div><dt>Sensibilité</dt><dd>0.06</dd></div>
+          <div><dt data-i18n="s.sens">Sensibilité</dt><dd>0.06</dd></div>
           <div><dt>eDPI</dt><dd>96</dd></div>
           <div><dt>Zoom</dt><dd>1.056</dd></div>
-          <div><dt>Résolution</dt><dd>1080p</dd></div>
-          <div><dt>Fréquence</dt><dd>240 Hz</dd></div>
+          <div><dt data-i18n="s.res">Résolution</dt><dd>1080p</dd></div>
+          <div><dt data-i18n="s.hz">Fréquence</dt><dd>240 Hz</dd></div>
         </dl>
         <div class="xhair">
           <div class="xhair-view" aria-hidden="true"><span class="xh xh-t"></span><span class="xh xh-b"></span><span class="xh xh-l"></span><span class="xh xh-r"></span></div>
           <div>
-            <p class="label">Réticule</p>
+            <p class="label" data-i18n="s.xhair">Réticule</p>
             <code id="xhair-code">0;P;c;1;o;1;0t;1;0l;2;0o;2;0a;1;0f;0;1b;0</code>
-            <button class="btn btn-small btn-ghost" data-copy="xhair-code">Copier</button>
+            <button class="btn btn-small btn-ghost" data-copy="xhair-code" data-i18n="copy">Copier</button>
           </div>
         </div>
       </div>
@@ -276,32 +295,32 @@
     <div class="wrap contact">
       <div>
         <h2 id="contact-title" class="h2">Contact</h2>
-        <p class="dim">Recrutement, try-out, scrim ou partenariat : laisse un message, il m'arrive directement sur Discord.</p>
+        <p class="dim" data-i18n="c.intro">Recrutement, try-out, scrim ou partenariat : laisse un message, il m'arrive directement sur Discord.</p>
         <ul class="socials">
           <li><a href="https://www.twitch.tv/missouille57" target="_blank" rel="noopener"><span>Twitch</span><span class="dim">missouille57</span></a></li>
           <li><a href="https://www.tiktok.com/@26h05_" target="_blank" rel="noopener"><span>TikTok</span><span class="dim">@26h05_</span></a></li>
           <li><a href="https://x.com/missaVLR" target="_blank" rel="noopener"><span>X / Twitter</span><span class="dim">@missaVLR</span></a></li>
-          <li><a href="https://discord.gg/H4MHr5r24W" target="_blank" rel="noopener"><span>Serveur Discord</span><span class="dim">Rejoindre</span></a></li>
-          <li><button type="button" data-copy-text="missa57"><span>Discord</span><span class="dim" data-copy-label>missa57, copier</span></button></li>
+          <li><a href="https://discord.gg/H4MHr5r24W" target="_blank" rel="noopener"><span data-i18n="c.server">Serveur Discord</span><span class="dim" data-i18n="c.join">Rejoindre</span></a></li>
+          <li><button type="button" data-copy-text="missa57"><span>Discord</span><span class="dim" data-copy-label data-i18n="c.copyname">missa57, copier</span></button></li>
         </ul>
       </div>
 
       <form class="form" id="contact-form" novalidate>
         <div class="field">
-          <label for="f-name">Ton nom ou ton équipe</label>
+          <label for="f-name" data-i18n="c.name">Ton nom ou ton équipe</label>
           <input id="f-name" name="name" required maxlength="80" autocomplete="name">
         </div>
         <div class="field">
-          <label for="f-reply">Où te répondre</label>
-          <input id="f-reply" name="reply" required maxlength="120" placeholder="Discord ou mail">
+          <label for="f-reply" data-i18n="c.reply">Où te répondre</label>
+          <input id="f-reply" name="reply" required maxlength="120" placeholder="Discord ou mail" data-i18n-ph="c.replyph">
         </div>
         <div class="field">
-          <label for="f-type">Sujet</label>
+          <label for="f-type" data-i18n="c.type">Sujet</label>
           <select id="f-type" name="type">
-            <option>Recrutement / try-out</option>
-            <option>Scrim</option>
-            <option>Partenariat / sponsor</option>
-            <option>Autre</option>
+            <option value="Recrutement / try-out" data-i18n="o.recruit">Recrutement / try-out</option>
+            <option value="Scrim">Scrim</option>
+            <option value="Partenariat / sponsor" data-i18n="o.partner">Partenariat / sponsor</option>
+            <option value="Autre" data-i18n="o.other">Autre</option>
           </select>
         </div>
         <div class="field">
@@ -309,7 +328,7 @@
           <textarea id="f-msg" name="message" required rows="5" maxlength="2000"></textarea>
         </div>
         <div class="hp" aria-hidden="true"><label>Ne pas remplir <input name="website" tabindex="-1" autocomplete="off"></label></div>
-        <button class="btn" type="submit">Envoyer</button>
+        <button class="btn" type="submit" data-i18n="c.send">Envoyer</button>
         <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
       </form>
     </div>
@@ -320,10 +339,11 @@
 <footer class="footer">
   <div class="wrap footer-in">
     <p class="footer-mark">WhiteWhistle<span class="dim">#OZEN</span></p>
-    <p class="dim small">Stats via l'API HenrikDev, mises à jour automatiquement. Valorant est une marque de Riot Games ; ce site n'est pas affilié à Riot Games.</p>
+    <p class="dim small" data-i18n="footer">Stats via l'API HenrikDev, mises à jour automatiquement. Valorant est une marque de Riot Games ; ce site n'est pas affilié à Riot Games.</p>
   </div>
 </footer>
 
 <script src="js/main.js" defer></script>
+<script data-goatcounter="https://whitewhistle.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

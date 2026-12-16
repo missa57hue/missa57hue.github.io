@@ -89,7 +89,43 @@ try {
 try { next.ranked = await matches('competitive', 5); okCount++; } catch (e) { console.warn('rankeds :', e.message); }
 try { next.customs = await matches('custom', 3); okCount++; } catch (e) { console.warn('customs :', e.message); }
 
-if (!okCount) { console.error('Aucune donnée récupérée, fichier inchangé.'); process.exit(1); }
+/* ---------- historique du rang (data/history.json) ----------
+   L'API ne garde que les dernières parties : on fusionne avec ce qu'on a déjà,
+   pour que la courbe s'allonge avec le temps. */
+const HIST = new URL('../data/history.json', import.meta.url);
+const prevHist = JSON.parse(await readFile(HIST, 'utf8').catch(() => '[]'));
+const elo = (tier, rr) => (tier >= 24 ? 2100 + rr : (tier - 3) * 100 + rr);
+
+async function mmrHistory() {
+  try {
+    const d = await get(`/v2/mmr-history/${REGION}/${PLATFORM}/${enc(NAME)}/${enc(TAG)}`);
+    const list = Array.isArray(d) ? d : d?.history || [];
+    return list.map(h => ({
+      id: h.match_id, date: h.date,
+      tier: h.tier?.id ?? h.currenttier, rr: h.rr ?? h.ranking_in_tier,
+      change: h.last_change ?? h.mmr_change_to_last_game, elo: h.elo, map: h.map?.name || '',
+    }));
+  } catch (e) {
+    console.warn('historique v2 :', e.message);
+    const d = await get(`/v1/mmr-history/${REGION}/${enc(NAME)}/${enc(TAG)}`);
+    return (d || []).map(h => ({
+      id: h.match_id, date: h.date_raw ? new Date(h.date_raw * 1000).toISOString() : h.date,
+      tier: h.currenttier, rr: h.ranking_in_tier, change: h.mmr_change_to_last_game, elo: h.elo, map: h.map?.name || '',
+    }));
+  }
+}
+
+let hist = prevHist;
+try {
+  const fresh = (await mmrHistory()).filter(h => h.date && h.tier != null && h.rr != null);
+  const byKey = new Map(prevHist.map(h => [h.id || h.date, h]));
+  for (const h of fresh) byKey.set(h.id || h.date, { ...h, elo: h.elo ?? elo(h.tier, h.rr) });
+  hist = [...byKey.values()].sort((a, b) => new Date(a.date) - new Date(b.date)).slice(-300);
+} catch (e) { console.warn('historique :', e.message); }
+const histChanged = JSON.stringify(hist) !== JSON.stringify(prevHist);
+if (histChanged) { await writeFile(HIST, JSON.stringify(hist) + '\n'); console.log(`Historique : ${hist.length} parties`); }
+
+if (!okCount) { console.error('Aucune donnée récupérée, fichier inchangé.'); process.exit(histChanged ? 0 : 1); }
 
 // La date ne change que si les stats ont changé : pas de commit inutile toutes les 30 min.
 const strip = o => JSON.stringify({ ...o, updated_at: undefined, source: undefined });
