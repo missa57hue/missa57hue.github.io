@@ -36,6 +36,11 @@
     'c.server': 'Discord server', 'c.join': 'Join', 'c.copyname': 'missa57, copy', 'c.name': 'Your name or team',
     'c.reply': 'Where to reply', 'c.replyph': 'Discord or email', 'c.type': 'Subject', 'o.recruit': 'Recruitment / try-out',
     'o.partner': 'Partnership / sponsor', 'o.other': 'Other', 'c.send': 'Send',
+    'kit.link': 'Partner kit', 'kit.linksub': 'Figures and formats', 'kit.title': 'Partner kit',
+    'kit.lede': 'Valorant Controller player, peak Immortal 3, competing (Gamers Assembly 2026). I stream on Twitch and post my clips on TikTok.',
+    'kit.followers': 'followers', 'kit.twsub': 'Affiliate, channel created in 2020', 'kit.likes': 'likes', 'kit.videos': 'videos',
+    'kit.audience': 'Content', 'kit.audiencev': 'Competitive Valorant, clips, high-elo ranked', 'kit.lang': 'Language', 'kit.langv': 'French',
+    'kit.formats': 'Formats', 'kit.formatsv': "Stream, TikTok, tournaments: let's talk about it", 'kit.cta': 'Offer a partnership',
     footer: 'Stats from the HenrikDev API, updated automatically. Valorant is a trademark of Riot Games; this site is not affiliated with Riot Games.',
   };
   const CLIPS_EN = {
@@ -293,6 +298,7 @@
       rankHist = list;
       $('curve').hidden = false;
       renderCurve();
+      renderMaps();
     })
     .catch(() => {});
 
@@ -334,6 +340,74 @@
   rerender.push(() => { if (document.body.classList.contains('is-live')) $('stream-btn').textContent = t().watchLive; });
   checkLive();
   setInterval(checkLive, 120000);
+
+  /* ---------- map pool (calculé depuis data/history.json) ---------- */
+  let mapImgs = {};
+  function renderMaps() {
+    if (!rankHist) return;
+    const by = {};
+    rankHist.forEach(p => {
+      if (!p.map) return;
+      const m = (by[p.map] ||= { name: p.map, w: 0, l: 0, d: 0, rr: 0 });
+      if (p.change > 0) m.w++; else if (p.change < 0) m.l++; else m.d++;
+      m.rr += p.change || 0;
+    });
+    const list = Object.values(by).map(m => ({ ...m, n: m.w + m.l + m.d, wr: Math.round((m.w / (m.w + m.l + m.d)) * 100) }))
+      .sort((a, b) => b.wr - a.wr || b.n - a.n);
+    if (!list.length) return;
+    const fr = lang === 'fr';
+    $('maps-sum').textContent = fr ? `sur mes ${rankHist.length} dernières rankeds` : `from my last ${rankHist.length} ranked games`;
+    $('map-grid').innerHTML = list.map(m => {
+      const rec = fr ? `${m.w} V, ${m.l} D${m.d ? `, ${m.d} N` : ''}` : `${m.w} W, ${m.l} L${m.d ? `, ${m.d} D` : ''}`;
+      const img = mapImgs[m.name.toLowerCase()];
+      return `<li class="map-card">
+        ${img ? `<img src="${esc(img)}" alt="" loading="lazy">` : ''}
+        <span class="map-name">${esc(m.name)}</span>
+        <span class="map-wr ${m.wr >= 50 ? 'up' : 'down'}">${m.wr} %</span>
+        <span class="map-rec">${rec}, <b class="${m.rr >= 0 ? 'pos' : 'neg'}">${m.rr > 0 ? '+' : ''}${m.rr} RR</b></span>
+      </li>`;
+    }).join('');
+    $('maps').hidden = false;
+  }
+  rerender.push(renderMaps);
+  fetch('https://valorant-api.com/v1/maps')
+    .then(r => r.json())
+    .then(j => {
+      (j.data || []).forEach(m => { if (m.listViewIcon) mapImgs[m.displayName.toLowerCase()] = m.listViewIcon; });
+      renderMaps();
+    })
+    .catch(() => {});
+
+  /* ---------- kit partenaires (panneau caché, ouvert au clic ou via #partenaires) ---------- */
+  const kit = $('kit');
+  const nf = n => Number(n).toLocaleString(lang === 'fr' ? 'fr-FR' : 'en-GB');
+  let socials = null;
+  const renderKit = () => {
+    kit.querySelector('[data-kit-close]').setAttribute('aria-label', lang === 'fr' ? 'Fermer' : 'Close');
+    if (!socials) return;
+    if (socials.twitch?.followers != null) $('k-tw-f').textContent = nf(socials.twitch.followers);
+    if (socials.tiktok?.followers != null) $('k-tt-f').textContent = nf(socials.tiktok.followers);
+    if (socials.tiktok?.likes != null) $('k-tt-l').textContent = nf(socials.tiktok.likes);
+    if (socials.tiktok?.videos != null) $('k-tt-v').textContent = nf(socials.tiktok.videos);
+    if (socials.updated_at) {
+      const d = new Date(socials.updated_at).toLocaleDateString(lang === 'fr' ? 'fr-FR' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+      $('k-updated').textContent = (lang === 'fr' ? 'chiffres au ' : 'figures as of ') + d;
+    }
+  };
+  rerender.push(renderKit);
+  fetch('data/socials.json', { cache: 'no-cache' }).then(r => r.json()).then(d => { socials = d; renderKit(); }).catch(() => {});
+  const openKit = () => { if (!kit.open) kit.showModal(); };
+  document.querySelectorAll('[data-kit]').forEach(a => a.addEventListener('click', e => {
+    e.preventDefault(); openKit(); history.replaceState(null, '', '#partenaires');
+  }));
+  kit.addEventListener('close', () => { if (location.hash === '#partenaires') history.replaceState(null, '', location.pathname + location.search); });
+  kit.addEventListener('click', e => { if (e.target === kit) kit.close(); });
+  kit.querySelector('[data-kit-close]').addEventListener('click', () => kit.close());
+  kit.querySelector('[data-kit-contact]').addEventListener('click', () => {
+    kit.close();
+    $('f-type').value = 'Partenariat / sponsor';
+  });
+  if (location.hash === '#partenaires') openKit();
 
   /* ---------- compteur de visites (GoatCounter, compteur public) ---------- */
   let visits = null;

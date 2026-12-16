@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Space+Grotesk:wght@400;500;700&family=Space+Mono&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261216">
+<link rel="stylesheet" href="css/style.css?v=20261216b">
 </head>
 <body>
 
@@ -146,6 +146,14 @@
         </figcaption>
         <div class="curve-box" id="curve-box"></div>
       </figure>
+
+      <div class="maps" id="maps" hidden>
+        <div class="curve-head">
+          <h3 class="h3">Map pool</h3>
+          <p class="sys" id="maps-sum"></p>
+        </div>
+        <ul class="map-grid" id="map-grid"></ul>
+      </div>
     </div>
   </section>
 
@@ -301,6 +309,7 @@
           <li><a href="https://www.tiktok.com/@26h05_" target="_blank" rel="noopener"><span>TikTok</span><span class="dim">@26h05_</span></a></li>
           <li><a href="https://x.com/missaVLR" target="_blank" rel="noopener"><span>X / Twitter</span><span class="dim">@missaVLR</span></a></li>
           <li><a href="https://discord.gg/H4MHr5r24W" target="_blank" rel="noopener"><span data-i18n="c.server">Serveur Discord</span><span class="dim" data-i18n="c.join">Rejoindre</span></a></li>
+          <li><a href="#partenaires" data-kit><span data-i18n="kit.link">Kit partenaires</span><span class="dim" data-i18n="kit.linksub">Chiffres et formats</span></a></li>
           <li><button type="button" data-copy-text="missa57"><span>Discord</span><span class="dim" data-copy-label data-i18n="c.copyname">missa57, copier</span></button></li>
         </ul>
       </div>
@@ -336,6 +345,37 @@
 
 </main>
 
+<dialog class="kit" id="kit" aria-labelledby="kit-title">
+  <div class="kit-in">
+    <div class="kit-head">
+      <h2 id="kit-title" class="h2" data-i18n="kit.title">Kit partenaires</h2>
+      <button type="button" class="kit-close" data-kit-close aria-label="Fermer">×</button>
+    </div>
+    <p class="kit-lede" data-i18n="kit.lede">Joueuse Valorant Controller, peak Immortel 3, en compétition (Gamers Assembly 2026). Je stream sur Twitch et je poste mes clips sur TikTok.</p>
+    <div class="kit-grid">
+      <a class="kit-card" href="https://www.twitch.tv/missouille57" target="_blank" rel="noopener">
+        <span class="kit-k">Twitch</span>
+        <strong class="kit-n" id="k-tw-f">586</strong>
+        <span class="dim" data-i18n="kit.followers">followers</span>
+        <span class="kit-sub" data-i18n="kit.twsub">Affiliée, chaîne créée en 2020</span>
+      </a>
+      <a class="kit-card" href="https://www.tiktok.com/@26h05_" target="_blank" rel="noopener">
+        <span class="kit-k">TikTok</span>
+        <strong class="kit-n" id="k-tt-f">1 255</strong>
+        <span class="dim" data-i18n="kit.followers">followers</span>
+        <span class="kit-sub"><span id="k-tt-l">9 132</span> <span data-i18n="kit.likes">j'aime</span>, <span id="k-tt-v">298</span> <span data-i18n="kit.videos">vidéos</span></span>
+      </a>
+    </div>
+    <dl class="kit-facts">
+      <div><dt data-i18n="kit.audience">Contenu</dt><dd data-i18n="kit.audiencev">Valorant compétitif, clips, ranked haut niveau</dd></div>
+      <div><dt data-i18n="kit.lang">Langue</dt><dd data-i18n="kit.langv">Français</dd></div>
+      <div><dt data-i18n="kit.formats">Formats</dt><dd data-i18n="kit.formatsv">Stream, TikTok, tournois : on en parle ensemble</dd></div>
+    </dl>
+    <p class="sys" id="k-updated"></p>
+    <a class="btn" href="#contact" data-kit-contact data-i18n="kit.cta">Proposer un partenariat</a>
+  </div>
+</dialog>
+
 <footer class="footer">
   <div class="wrap footer-in">
     <p class="footer-mark">WhiteWhistle<span class="dim">#OZEN</span></p>
@@ -344,7 +384,7 @@
   </div>
 </footer>
 
-<script src="js/main.js?v=20261216" defer></script>
+<script src="js/main.js?v=20261216b" defer></script>
 <script data-goatcounter="https://whitewhistle.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

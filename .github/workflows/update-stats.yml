@@ -24,6 +24,9 @@ jobs:
         env:
           HENRIK_API_KEY: ${{ secrets.HENRIK_API_KEY }}
         run: node scripts/update-valorant.mjs
+      - name: Chiffres Twitch et TikTok
+        continue-on-error: true
+        run: node scripts/update-socials.mjs
       - name: Aperçu de lien (si le rang a changé)
         continue-on-error: true
         run: node scripts/og-image.mjs
