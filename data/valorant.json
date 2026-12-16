@@ -1,0 +1,17 @@
+{
+  "updated_at": "2026-12-16T09:00:00Z",
+  "source": "tracker.gg, saisi à la main en attendant la première mise à jour automatique",
+  "player": { "name": "WhiteWhistle", "tag": "OZEN" },
+  "rank": {
+    "current": { "tier": 21, "name": "Ascendant 1", "rr": 0, "last_change": 0 },
+    "peak": { "tier": 26, "name": "Immortal 3", "season": "E9 A3" }
+  },
+  "ranked": [
+    { "map": "Lotus", "agent": "", "agent_id": "", "result": "L", "score": "6-13", "k": 9, "d": 18, "a": 4, "acs": 144, "date": "2026-12-15T17:00:00Z" },
+    { "map": "Abyss", "agent": "", "agent_id": "", "result": "L", "score": "6-13", "k": 3, "d": 18, "a": 5, "acs": 97, "date": "2026-12-15T16:20:00Z" },
+    { "map": "Bind", "agent": "", "agent_id": "", "result": "W", "score": "13-8", "k": 10, "d": 18, "a": 14, "acs": 152, "date": "2026-12-15T15:40:00Z" },
+    { "map": "Haven", "agent": "", "agent_id": "", "result": "W", "score": "13-9", "k": 16, "d": 17, "a": 7, "acs": 205, "date": "2026-12-15T00:30:00Z" },
+    { "map": "Lotus", "agent": "", "agent_id": "", "result": "L", "score": "3-13", "k": 9, "d": 15, "a": 8, "acs": 177, "date": "2026-12-14T23:50:00Z" }
+  ],
+  "customs": []
+}

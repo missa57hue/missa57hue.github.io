@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WhiteWhistle · Joueuse Valorant</title>
+<meta name="description" content="WhiteWhistle (Missa), joueuse Valorant Controller, peak Immortel 3. En recherche d'équipe Game Changers.">
+<meta property="og:title" content="WhiteWhistle · Joueuse Valorant">
+<meta property="og:description" content="Controller main, peak Immortel 3. En recherche d'équipe Game Changers.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#050505">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Space+Grotesk:wght@400;500;700&family=Space+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<a class="skip" href="#profil">Aller au contenu</a>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="WhiteWhistle, retour en haut">WW<span class="brand-sep">/</span>OZEN</a>
+    <nav aria-label="Sections">
+      <ul class="nav-links">
+        <li><a href="#profil">Profil</a></li>
+        <li><a href="#stats">Stats</a></li>
+        <li><a href="#compet">Compétition</a></li>
+        <li><a href="#clips">Clips</a></li>
+        <li><a href="#setup">Setup</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-small" href="#contact">Me contacter</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="hero-title">
+    <canvas class="topo" id="topo" aria-hidden="true"></canvas>
+    <div class="wrap hero-in">
+      <div class="hero-text">
+        <h1 id="hero-title" class="display">
+          <span class="d-solid">White</span>
+          <span class="d-outline">Whistle</span>
+        </h1>
+        <p class="lede">Controller, peak Immortel 3. Je cherche une équipe Game Changers.</p>
+        <div class="actions">
+          <a class="btn" href="#contact">Me contacter</a>
+          <a class="btn btn-ghost" href="https://www.twitch.tv/missouille57" target="_blank" rel="noopener">Voir le stream</a>
+        </div>
+        <a class="rank-chip" href="#stats" id="hero-rank" aria-label="Rang actuel, voir les stats">
+          <img class="rank-chip-icon" id="hero-rank-icon" src="https://media.valorant-api.com/competitivetiers/03621f52-342b-cf4e-4f86-9350a49c6d04/21/smallicon.png" alt="" width="40" height="40">
+          <span class="rank-chip-text">
+            <span class="rank-chip-label">Rang actuel</span>
+            <strong id="hero-rank-name">Ascendant 1</strong>
+          </span>
+        </a>
+      </div>
+
+      <figure class="cam">
+        <figcaption class="cam-bar"><span>cam.exe / active</span><span class="cam-x" aria-hidden="true">×</span></figcaption>
+        <div class="cam-body">
+          <!-- SLOT : remplace par ta photo -> img/portrait.jpg (vertical, 900 x 1100 min) -->
+          <img src="img/portrait.jpg" alt="Missa, alias WhiteWhistle" width="900" height="1100" onerror="this.parentElement.classList.add('is-empty');this.remove()">
+          <p class="cam-empty">Ta photo ici<br><span>img/portrait.jpg</span></p>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- PROFIL -->
+  <section class="section" id="profil" aria-labelledby="profil-title">
+    <div class="wrap profil">
+      <div class="profil-text">
+        <h2 id="profil-title" class="h2">Missa, Controller.</h2>
+        <p>Moi c'est Missa, WhiteWhistle en jeu. Je joue Controller : Clove, Astra et Omen sont mes agents. Mon peak rank est Immortel 3, atteint à l'Épisode 9.</p>
+        <p>J'ai de l'expérience en Premier et j'ai disputé la Gamers Assembly 2026 avec Claw's Artemis. Calme et sérieuse, j'ai une bonne communication. Je cherche une équipe Game Changers, et je suis ouverte aux line-ups mixtes.</p>
+      </div>
+      <dl class="facts">
+        <div><dt>Rôle</dt><dd>Controller</dd></div>
+        <div><dt>Agents</dt><dd>Clove, Astra, Omen</dd></div>
+        <div><dt>Peak</dt><dd>Immortel 3</dd></div>
+        <div><dt>Âge</dt><dd>27 ans</dd></div>
+        <div><dt>Région</dt><dd>France, serveurs EU</dd></div>
+        <div><dt>Langues</dt><dd>Français, com en anglais</dd></div>
+        <div><dt>Statut</dt><dd>En try-out, ouverte aux propositions</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="section section-line" id="stats" aria-labelledby="stats-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="stats-title" class="h2">En direct</h2>
+        <p class="sys" id="updated">mise à jour automatique</p>
+      </div>
+
+      <div class="stats-grid">
+        <article class="rank-card" aria-label="Rang">
+          <div class="rank-row">
+            <img id="rank-icon" class="rank-icon" src="https://media.valorant-api.com/competitivetiers/03621f52-342b-cf4e-4f86-9350a49c6d04/21/largeicon.png" alt="" width="112" height="112">
+            <div>
+              <p class="label">Rang actuel</p>
+              <p class="rank-name" id="rank-name">Ascendant 1</p>
+              <p class="rank-rr"><span id="rank-rr">0</span> RR <span class="delta" id="rank-delta"></span></p>
+            </div>
+          </div>
+          <div class="rr-bar" aria-hidden="true"><span id="rr-fill"></span></div>
+          <div class="peak">
+            <img id="peak-icon" src="https://media.valorant-api.com/competitivetiers/03621f52-342b-cf4e-4f86-9350a49c6d04/26/smallicon.png" alt="" width="36" height="36">
+            <p><span class="label">Peak</span> <strong id="peak-name">Immortel 3</strong> <span class="dim" id="peak-season">E9 A3</span></p>
+          </div>
+          <a class="link" href="https://tracker.gg/valorant/profile/riot/WhiteWhistle%23OZEN/overview" target="_blank" rel="noopener">Profil complet sur tracker.gg</a>
+        </article>
+
+        <div class="matches">
+          <h3 class="h3">Dernières rankeds</h3>
+          <ol class="match-list" id="ranked-list">
+            <li class="match-empty">Chargement des matchs…</li>
+          </ol>
+          <h3 class="h3">Dernières customs</h3>
+          <ol class="match-list" id="custom-list">
+            <li class="match-empty">Chargement des customs…</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TIER LIST -->
+  <section class="section section-line" id="tierlist" aria-labelledby="tier-title">
+    <div class="wrap">
+      <h2 id="tier-title" class="h2">Ma tier list</h2>
+      <p class="dim tier-sub">Mon classement des agents, du S au D. Les Controllers en haut, sans surprise.</p>
+      <div class="tier">
+          <div class="tier-row">
+            <p class="tier-label tier-s">S</p>
+            <ul class="tier-agents">
+              <li><img src="https://media.valorant-api.com/agents/1dbf2edd-4729-0984-3115-daa5eed44993/displayicon.png" alt="" width="72" height="72" loading="lazy"><span>Clove</span></li>
+              <li><img src="https://media.valorant-api.com/agents/41fb69c1-4189-7b37-f117-bcaf1e96f1bf/displayicon.png" alt="" width="72" height="72" loading="lazy"><span>Astra</span></li>
+              <li><img src="https://media.valorant-api.com/agents/8e253930-4c05-31dd-1b6c-968525494517/displayicon.png" alt="" width="72" height="72" loading="lazy"><span>Omen</span></li>
+              <li><img src="https://media.valorant-api.com/agents/9f0d8ba9-4140-b941-57d3-a7ad57c6b417/displayicon.png" alt="" width="72" height="72" loading="lazy"><span>Brimstone</span></li>
+              <li><img src="https://media.valorant-api.com/agents/707eab51-4836-f488-046a-cda6bf494859/displayicon.png" alt="" width="72" height="72" loading="lazy"><span>Viper</span></li>
+              <li><img src="https://media.valorant-api.com/agents/95b78ed7-4637-86d9-7e41-71ba8c293152/displayicon.png" alt="" width="72" height="72" loading="lazy"><span>Harbor</span></li>
+              <li><img src="https://media.valorant-api.com/agents/7c8a4701-4de6-9355-b254-e09bc2a34b72/displayicon.png" alt="" width="72" height="72" loading="lazy"><span>Miks</span></li>
+            </ul>
+          </div>
+          <div class="tier-row">
+            <p class="tier-label tier-a">A</p>
+            <ul class="tier-agents">
+              <li><img src="https://media.valorant-api.com/agents/dade69b4-4f5a-8528-247b-219e5a1facd6/displayicon.png" alt="" width="72" height="72" loading="lazy"><span>Fade</span></li>
+              <li><img src="https://media.valorant-api.com/agents/efba5359-4016-a1e5-7626-b1ae76895940/displayicon.png" alt="" width="72" height="72" loading="lazy"><span>Vyse</span></li>
+              <li><img src="https://media.valorant-api.com/agents/a3bfb853-43b2-7238-a4f1-ad90e9e46bcc/displayicon.png" alt="" width="72" height="72" loading="lazy"><span>Reyna</span></li>
+              <li><img src="https://media.valorant-api.com/agents/0e38b510-41a8-5780-5e8f-568b2a4f2d6c/displayicon.png" alt="" width="72" height="72" loading="lazy"><span>Iso</span></li>
+            </ul>
+          </div>
+          <div class="tier-row">
+            <p class="tier-label tier-b">B</p>
+            <ul class="tier-agents">
+              <li><img src="https://media.valorant-api.com/agents/5f8d3a7f-467b-97f3-062c-13acf203c006/displayicon.png" alt="" width="72" height="72" loading="lazy"><span>Breach</span></li>
+              <li><img src="https://media.valorant-api.com/agents/1e58de9c-4950-5125-93e9-a0aee9f98746/displayicon.png" alt="" width="72" height="72" loading="lazy"><span>Killjoy</span></li>
+              <li><img src="https://media.valorant-api.com/agents/117ed9e3-49f3-6512-3ccf-0cada7e3823b/displayicon.png" alt="" width="72" height="72" loading="lazy"><span>Cypher</span></li>
+              <li><img src="https://media.valorant-api.com/agents/b444168c-4e35-8076-db47-ef9bf368f384/displayicon.png" alt="" width="72" height="72" loading="lazy"><span>Tejo</span></li>
+              <li><img src="https://media.valorant-api.com/agents/eb93336a-449b-9c1b-0a54-a891f7921d69/displayicon.png" alt="" width="72" height="72" loading="lazy"><span>Phoenix</span></li>
+              <li><img src="https://media.valorant-api.com/agents/569fdd95-4d10-43ab-ca70-79becc718b46/displayicon.png" alt="" width="72" height="72" loading="lazy"><span>Sage</span></li>
+              <li><img src="https://media.valorant-api.com/agents/92eeef5d-43b5-1d4a-8d03-b3927a09034b/displayicon.png" alt="" width="72" height="72" loading="lazy"><span>Veto</span></li>
+            </ul>
+          </div>
+          <div class="tier-row">
+            <p class="tier-label tier-c">C</p>
+            <ul class="tier-agents">
+              <li><img src="https://media.valorant-api.com/agents/22697a3d-45bf-8dd7-4fec-84a9e28c69d7/displayicon.png" alt="" width="72" height="72" loading="lazy"><span>Chamber</span></li>
+              <li><img src="https://media.valorant-api.com/agents/add6443a-41bd-e414-f6ad-e58d267f4e95/displayicon.png" alt="" width="72" height="72" loading="lazy"><span>Jett</span></li>
+              <li><img src="https://media.valorant-api.com/agents/6f2a04ca-43e0-be17-7f36-b3908627744d/displayicon.png" alt="" width="72" height="72" loading="lazy"><span>Skye</span></li>
+              <li><img src="https://media.valorant-api.com/agents/320b2a48-4d9b-a075-30f1-1f93a9b638fa/displayicon.png" alt="" width="72" height="72" loading="lazy"><span>Sova</span></li>
+            </ul>
+          </div>
+          <div class="tier-row">
+            <p class="tier-label tier-d">D</p>
+            <ul class="tier-agents">
+              <li><img src="https://media.valorant-api.com/agents/bb2a4828-46eb-8cd1-e765-15848195d751/displayicon.png" alt="" width="72" height="72" loading="lazy"><span>Neon</span></li>
+              <li><img src="https://media.valorant-api.com/agents/f94c3b30-42be-e959-889c-5aa313dba261/displayicon.png" alt="" width="72" height="72" loading="lazy"><span>Raze</span></li>
+              <li><img src="https://media.valorant-api.com/agents/df1cb487-4902-002e-5c17-d28e83e78588/displayicon.png" alt="" width="72" height="72" loading="lazy"><span>Waylay</span></li>
+              <li><img src="https://media.valorant-api.com/agents/7f94d92c-4234-0a36-9646-3a87eb8b5c89/displayicon.png" alt="" width="72" height="72" loading="lazy"><span>Yoru</span></li>
+              <li><img src="https://media.valorant-api.com/agents/cc8b64c8-4b25-4ff9-6e7f-37b4da43d235/displayicon.png" alt="" width="72" height="72" loading="lazy"><span>Deadlock</span></li>
+              <li><img src="https://media.valorant-api.com/agents/e370fa57-4757-3604-3648-499e1f642d3f/displayicon.png" alt="" width="72" height="72" loading="lazy"><span>Gekko</span></li>
+              <li><img src="https://media.valorant-api.com/agents/601dbbe7-43ce-be57-2a40-4abd24953621/displayicon.png" alt="" width="72" height="72" loading="lazy"><span>KAY/O</span></li>
+              <li><img src="https://media.valorant-api.com/agents/ddd5a15c-4fbe-42fa-3789-11a55ca5ee04/displayicon.png" alt="" width="72" height="72" loading="lazy"><span>Hush</span></li>
+            </ul>
+          </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPETITION -->
+  <section class="section section-line" id="compet" aria-labelledby="compet-title">
+    <div class="wrap">
+      <h2 id="compet-title" class="h2">Compétition</h2>
+      <div class="compet-grid">
+        <figure class="lan">
+          <img src="img/lan.jpg" alt="Missa en LAN, casque sur la tête, avec une coéquipière" width="2000" height="1125" loading="lazy">
+          <figcaption class="sys">irl / lan</figcaption>
+        </figure>
+        <ol class="events" id="events">
+          <li class="event">
+            <p class="event-date">Avril 2026</p>
+            <div>
+              <h3 class="event-name">Gamers Assembly 2026</h3>
+              <p class="dim">Poitiers, étape du Spike Tour, 56 équipes. Avec Claw's Artemis.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLIPS -->
+  <section class="section section-line" id="clips" aria-labelledby="clips-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="clips-title" class="h2">Clips</h2>
+        <a class="link" href="https://www.tiktok.com/@26h05_" target="_blank" rel="noopener">Tous mes TikToks</a>
+      </div>
+      <ul class="clips" id="clips-list">
+        <li><a class="clip" data-id="7447511566473268502" href="https://www.tiktok.com/@26h05_/video/7447511566473268502" target="_blank" rel="noopener"><img class="clip-img" src="img/clips/7447511566473268502.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="clip-play" aria-hidden="true"></span><span class="clip-cap">Le 1v5 avec une duo qui hype</span></a></li>
+        <li><a class="clip" data-id="7470798543444413698" href="https://www.tiktok.com/@26h05_/video/7470798543444413698" target="_blank" rel="noopener"><img class="clip-img" src="img/clips/7470798543444413698.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="clip-play" aria-hidden="true"></span><span class="clip-cap">Évolution en 1 an</span></a></li>
+        <li><a class="clip" data-id="7435713377189547296" href="https://www.tiktok.com/@26h05_/video/7435713377189547296" target="_blank" rel="noopener"><img class="clip-img" src="img/clips/7435713377189547296.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="clip-play" aria-hidden="true"></span><span class="clip-cap">Pick Vyse sur Sunset</span></a></li>
+        <li><a class="clip" data-id="7708003489342885142" href="https://www.tiktok.com/@26h05_/video/7708003489342885142" target="_blank" rel="noopener"><img class="clip-img" src="img/clips/7708003489342885142.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="clip-play" aria-hidden="true"></span><span class="clip-cap">Pas le temps de respirer</span></a></li>
+        <li><a class="clip" data-id="7708002902815542550" href="https://www.tiktok.com/@26h05_/video/7708002902815542550" target="_blank" rel="noopener"><img class="clip-img" src="img/clips/7708002902815542550.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="clip-play" aria-hidden="true"></span><span class="clip-cap">Round pistol ? Réglé.</span></a></li>
+        <li><a class="clip" data-id="7707630961680338198" href="https://www.tiktok.com/@26h05_/video/7707630961680338198" target="_blank" rel="noopener"><img class="clip-img" src="img/clips/7707630961680338198.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="clip-play" aria-hidden="true"></span><span class="clip-cap">Ils pensaient me tenir</span></a></li>
+        <li><a class="clip" data-id="7707630368739970326" href="https://www.tiktok.com/@26h05_/video/7707630368739970326" target="_blank" rel="noopener"><img class="clip-img" src="img/clips/7707630368739970326.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="clip-play" aria-hidden="true"></span><span class="clip-cap">GG, on rentre à la maison</span></a></li>
+      </ul>
+      <noscript><p class="dim">Les clips se lisent sur <a class="link" href="https://www.tiktok.com/@26h05_">TikTok</a>.</p></noscript>
+    </div>
+  </section>
+
+  <!-- SETUP -->
+  <section class="section section-line" id="setup" aria-labelledby="setup-title">
+    <div class="wrap setup">
+      <div>
+        <h2 id="setup-title" class="h2">Setup</h2>
+        <ul class="gear">
+          <li><a href="https://www.razer.com/gaming-mice/razer-viper-v3-pro" target="_blank" rel="noopener"><span class="gear-k">Souris</span><span class="gear-v">Razer Viper V3 Pro</span></a></li>
+          <li><a href="https://wooting.io/wooting-80he" target="_blank" rel="noopener"><span class="gear-k">Clavier</span><span class="gear-v">Wooting 80HE</span></a></li>
+          <li><a href="https://www.logitechg.com/fr-fr/products/gaming-audio/g733-rgb-wireless-headset-lightspeed.981-000864.html" target="_blank" rel="noopener"><span class="gear-k">Casque</span><span class="gear-v">Logitech G733</span></a></li>
+          <li><a href="https://www.samsung.com/fr/monitors/gaming/odyssey-g4-g40b-27-inch-240hz-ips-fhd-ls27bg400euxen/" target="_blank" rel="noopener"><span class="gear-k">Écran</span><span class="gear-v">Samsung Odyssey G4, 240 Hz</span></a></li>
+          <li><span class="gear-row"><span class="gear-k">PC</span><span class="gear-v">Ryzen 7 5700, RTX 4060, 32 Go</span></span></li>
+        </ul>
+      </div>
+      <div class="settings">
+        <dl class="kv">
+          <div><dt>DPI</dt><dd>1600</dd></div>
+          <div><dt>Sensibilité</dt><dd>0.06</dd></div>
+          <div><dt>eDPI</dt><dd>96</dd></div>
+          <div><dt>Zoom</dt><dd>1.056</dd></div>
+          <div><dt>Résolution</dt><dd>1080p</dd></div>
+          <div><dt>Fréquence</dt><dd>240 Hz</dd></div>
+        </dl>
+        <div class="xhair">
+          <div class="xhair-view" aria-hidden="true"><span class="xh xh-t"></span><span class="xh xh-b"></span><span class="xh xh-l"></span><span class="xh xh-r"></span></div>
+          <div>
+            <p class="label">Réticule</p>
+            <code id="xhair-code">0;P;c;1;o;1;0t;1;0l;2;0o;2;0a;1;0f;0;1b;0</code>
+            <button class="btn btn-small btn-ghost" data-copy="xhair-code">Copier</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section section-line" id="contact" aria-labelledby="contact-title">
+    <div class="wrap contact">
+      <div>
+        <h2 id="contact-title" class="h2">Contact</h2>
+        <p class="dim">Recrutement, try-out, scrim ou partenariat : laisse un message, il m'arrive directement sur Discord.</p>
+        <ul class="socials">
+          <li><a href="https://www.twitch.tv/missouille57" target="_blank" rel="noopener"><span>Twitch</span><span class="dim">missouille57</span></a></li>
+          <li><a href="https://www.tiktok.com/@26h05_" target="_blank" rel="noopener"><span>TikTok</span><span class="dim">@26h05_</span></a></li>
+          <li><a href="https://x.com/missaVLR" target="_blank" rel="noopener"><span>X / Twitter</span><span class="dim">@missaVLR</span></a></li>
+          <li><a href="https://discord.gg/H4MHr5r24W" target="_blank" rel="noopener"><span>Serveur Discord</span><span class="dim">Rejoindre</span></a></li>
+          <li><button type="button" data-copy-text="missa57"><span>Discord</span><span class="dim" data-copy-label>missa57, copier</span></button></li>
+        </ul>
+      </div>
+
+      <form class="form" id="contact-form" novalidate>
+        <div class="field">
+          <label for="f-name">Ton nom ou ton équipe</label>
+          <input id="f-name" name="name" required maxlength="80" autocomplete="name">
+        </div>
+        <div class="field">
+          <label for="f-reply">Où te répondre</label>
+          <input id="f-reply" name="reply" required maxlength="120" placeholder="Discord ou mail">
+        </div>
+        <div class="field">
+          <label for="f-type">Sujet</label>
+          <select id="f-type" name="type">
+            <option>Recrutement / try-out</option>
+            <option>Scrim</option>
+            <option>Partenariat / sponsor</option>
+            <option>Autre</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-msg">Message</label>
+          <textarea id="f-msg" name="message" required rows="5" maxlength="2000"></textarea>
+        </div>
+        <div class="hp" aria-hidden="true"><label>Ne pas remplir <input name="website" tabindex="-1" autocomplete="off"></label></div>
+        <button class="btn" type="submit">Envoyer</button>
+        <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-in">
+    <p class="footer-mark">WhiteWhistle<span class="dim">#OZEN</span></p>
+    <p class="dim small">Stats via l'API HenrikDev, mises à jour automatiquement. Valorant est une marque de Riot Games ; ce site n'est pas affilié à Riot Games.</p>
+  </div>
+</footer>
+
+<script src="js/main.js" defer></script>
+</body>
+</html>
