@@ -335,6 +335,21 @@
   checkLive();
   setInterval(checkLive, 120000);
 
+  /* ---------- compteur de visites (GoatCounter, compteur public) ---------- */
+  let visits = null;
+  const renderVisits = () => {
+    if (visits == null) return;
+    const n = Number(String(visits).replace(/\D/g, ''));
+    const fmt = n.toLocaleString(lang === 'fr' ? 'fr-FR' : 'en-GB');
+    $('visits').textContent = lang === 'fr' ? `${fmt} visite${n > 1 ? 's' : ''} sur le site` : `${fmt} visit${n > 1 ? 's' : ''} to this site`;
+    $('visits').hidden = false;
+  };
+  rerender.push(renderVisits);
+  fetch('https://whitewhistle.goatcounter.com/counter/TOTAL.json')
+    .then(r => (r.ok ? r.json() : Promise.reject()))
+    .then(d => { if (d && d.count != null) { visits = d.count; renderVisits(); } })
+    .catch(() => {});
+
   /* ---------- copier ---------- */
   const copy = async (text, labelEl, done) => {
     try { await navigator.clipboard.writeText(text); } catch { return; }
