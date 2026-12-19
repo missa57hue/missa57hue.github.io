@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19T01:45:39.334Z",
+  "updated_at": "2026-12-19T02:34:44.095Z",
   "player": {
     "name": "WhiteWhistle",
     "tag": "OZEN"
@@ -8,8 +8,8 @@
     "current": {
       "tier": 21,
       "name": "Ascendant 1",
-      "rr": 24,
-      "last_change": 12
+      "rr": 38,
+      "last_change": 14
     },
     "peak": {
       "tier": 26,
@@ -18,6 +18,20 @@
     }
   },
   "ranked": [
+    {
+      "id": "9f85a1fe-f36e-43e7-84ea-222021cc666e",
+      "map": "Corrode",
+      "mode": "Competitive",
+      "agent": "Clove",
+      "agent_id": "1dbf2edd-4729-0984-3115-daa5eed44993",
+      "result": "W",
+      "score": "13-6",
+      "k": 14,
+      "d": 13,
+      "a": 7,
+      "acs": 222,
+      "date": "2026-12-19T01:35:02.761Z"
+    },
     {
       "id": "cbac8ac1-5f40-459d-8473-0ad440d26539",
       "map": "Abyss",
@@ -73,20 +87,6 @@
       "a": 7,
       "acs": 77,
       "date": "2026-12-17T21:46:49.32Z"
-    },
-    {
-      "id": "71d1e56d-0ea2-4e3a-92aa-b75abab1f98b",
-      "map": "Bind",
-      "mode": "Competitive",
-      "agent": "Viper",
-      "agent_id": "707eab51-4836-f488-046a-cda6bf494859",
-      "result": "L",
-      "score": "10-13",
-      "k": 10,
-      "d": 20,
-      "a": 10,
-      "acs": 150,
-      "date": "2026-12-17T21:04:18.926Z"
     }
   ],
   "customs": [
