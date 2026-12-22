@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-20T22:34:23.430Z",
+  "updated_at": "2026-12-22T20:34:38.247Z",
   "player": {
     "name": "WhiteWhistle",
     "tag": "OZEN"
@@ -91,6 +91,20 @@
   ],
   "customs": [
     {
+      "id": "41604f13-24e8-43e9-977b-92940b389f81",
+      "map": "Abyss",
+      "mode": "Custom Game",
+      "agent": "Harbor",
+      "agent_id": "95b78ed7-4637-86d9-7e41-71ba8c293152",
+      "result": "L",
+      "score": "9-15",
+      "k": 20,
+      "d": 18,
+      "a": 5,
+      "acs": 220,
+      "date": "2026-12-22T19:03:16.041Z"
+    },
+    {
       "id": "d444500c-b7fb-4475-aaaf-382dda679129",
       "map": "Summit",
       "mode": "Custom Game",
@@ -117,20 +131,6 @@
       "a": 0,
       "acs": 68,
       "date": "2026-12-16T20:05:02.489Z"
-    },
-    {
-      "id": "068ff30f-7dd2-4939-b4a7-a80038f039df",
-      "map": "Bind",
-      "mode": "Custom Game",
-      "agent": "Brimstone",
-      "agent_id": "9f0d8ba9-4140-b941-57d3-a7ad57c6b417",
-      "result": "L",
-      "score": "1-13",
-      "k": 3,
-      "d": 13,
-      "a": 3,
-      "acs": 86,
-      "date": "2026-12-16T18:50:36.655Z"
     }
   ]
 }
