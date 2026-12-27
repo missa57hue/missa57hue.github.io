@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-23T00:57:03.746Z",
+  "updated_at": "2026-12-27T23:57:35.322Z",
   "player": {
     "name": "WhiteWhistle",
     "tag": "OZEN"
@@ -9,7 +9,7 @@
       "tier": 21,
       "name": "Ascendant 1",
       "rr": 0,
-      "last_change": 0
+      "last_change": -18
     },
     "peak": {
       "tier": 26,
@@ -18,6 +18,34 @@
     }
   },
   "ranked": [
+    {
+      "id": "68c87ed8-a15a-4129-b9e9-96c3fcf801c3",
+      "map": "Sunset",
+      "mode": "Competitive",
+      "agent": "Omen",
+      "agent_id": "8e253930-4c05-31dd-1b6c-968525494517",
+      "result": "L",
+      "score": "4-13",
+      "k": 8,
+      "d": 15,
+      "a": 2,
+      "acs": 132,
+      "date": "2026-12-27T23:13:02.788Z"
+    },
+    {
+      "id": "9ff3acae-42c3-4f11-8b07-f815e86f6f45",
+      "map": "Corrode",
+      "mode": "Competitive",
+      "agent": "Omen",
+      "agent_id": "8e253930-4c05-31dd-1b6c-968525494517",
+      "result": "W",
+      "score": "13-8",
+      "k": 12,
+      "d": 11,
+      "a": 11,
+      "acs": 150,
+      "date": "2026-12-27T22:36:01.297Z"
+    },
     {
       "id": "5f6228e8-4302-4b1a-b023-e69f4130534e",
       "map": "Abyss",
@@ -59,34 +87,6 @@
       "a": 12,
       "acs": 137,
       "date": "2026-12-20T21:19:27.133Z"
-    },
-    {
-      "id": "bf5a0798-d45b-4ae1-aabe-3cb70f3c30ea",
-      "map": "Sunset",
-      "mode": "Competitive",
-      "agent": "Vyse",
-      "agent_id": "efba5359-4016-a1e5-7626-b1ae76895940",
-      "result": "L",
-      "score": "3-13",
-      "k": 5,
-      "d": 16,
-      "a": 1,
-      "acs": 96,
-      "date": "2026-12-20T20:51:19.677Z"
-    },
-    {
-      "id": "da03da89-5c41-43ac-afd3-3d1a4956f845",
-      "map": "Haven",
-      "mode": "Competitive",
-      "agent": "Clove",
-      "agent_id": "1dbf2edd-4729-0984-3115-daa5eed44993",
-      "result": "W",
-      "score": "13-8",
-      "k": 15,
-      "d": 16,
-      "a": 13,
-      "acs": 201,
-      "date": "2026-12-19T02:08:13.928Z"
     }
   ],
   "customs": [
